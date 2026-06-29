@@ -1,0 +1,19 @@
+Triage log - 17 lower-severity item(s)
+
+# 7 | medium | negative | billing          | Rizky Ananda: I opened a support ticket four days ago about billing and nobody has replied. Very disappointed with the response time for a paying customer.
+# 8 | medium | neutral  | crash/bug        | Putri Maharani: There is a bug where the date filter resets when I switch tabs. I found a workaround by refreshing, but it would be nice to have it fixed.
+# 9 | medium | negative | notifications    | Fajar Nugroho: The new settings page is confusing. I could not find where to change my notification preferences and gave up after ten minutes.
+#10 | medium | negative | performance      | Indah Permata: The reports section takes about thirty seconds to load every time. It is usable but slow enough to be frustrating during a busy day.
+#11 | low    | positive | feature request  | Hendra Saputra: Would love to see an integration with Google Sheets so I can export my data automatically. Right now I copy and paste everything by hand.
+#12 | medium | negative | crash/bug        | Nadia Kusuma: Exporting to PDF cuts off the last column of wide tables. Not urgent, but it makes the reports look unfinished when I share them.
+#13 | low    | negative | billing          | Tomy Halim: Small thing: there is a typo on the billing page, it says recieve instead of receive.
+#14 | low    | positive | feature request  | Vina Oktaviani: Great app overall. Only wish there was a dark mode for late night work. My eyes would thank you.
+#15 | low    | neutral  | billing          | Galih Pranoto: Quick question, does the Pro plan include the team workspace feature, or is that only on the Business plan? The pricing page is a little unclear.
+#16 | low    | positive | onboarding       | Sherly Wibowo: Just want to say the new onboarding flow is fantastic. Got my whole team set up in under ten minutes. Keep up the great work.
+#17 | low    | positive | feature request  | Reza Firmansyah: Honestly love the product and use it every day. One suggestion would be keyboard shortcuts for the most common actions.
+#18 | medium | neutral  | authentication   | Dewi Anggraini: The mobile app keeps logging me out every few hours on Android. On desktop it is fine, so it seems specific to mobile.
+#20 | medium | negative | notifications    | Lia Susanti: I am getting way too many email notifications, sometimes five for the same comment thread. Is there a way to batch them?
+#21 | low    | negative | feature request  | Yoga Mahendra: The API docs for the webhook section are a bit thin. A working example payload would help a lot.
+#23 | low    | negative | feature request  | Eko Prasetyo: I just started the trial and I am a bit lost on how to invite my teammates. A short walkthrough would have helped.
+#24 | low    | positive | support          | Ratna Dewi: Thank you to your support agent Rina, she solved my import issue in five minutes and was very kind about it.
+#26 | low    | positive | performance      | Wulan Safitri: Love the recent speed improvements. The app feels much snappier. A widget for the home screen would be the cherry on top.

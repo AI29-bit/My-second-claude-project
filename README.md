@@ -22,6 +22,17 @@ python label_feedback.py [--input data/feedback.csv] [--output-dir output]
 | `feedback_labeled.csv` | every row plus `sentiment`, `topic`, `severity` |
 | `feedback_escalate.csv` | only `high` / `critical` rows (needs attention now) |
 | `feedback_triage.csv` | everything `medium` / `low` |
+| `escalation_email.txt` | escalation email body with a suggested reply per high/critical item |
+| `triage.log` | plain-text log of the remaining lower-severity items |
+
+The escalation email body is intended to be emailed to the support lead;
+`triage.log` captures the rest for later review.
+
+## Tests
+
+```bash
+python -m unittest test_label_feedback -v
+```
 
 ## Labels
 

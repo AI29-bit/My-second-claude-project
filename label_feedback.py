@@ -162,6 +162,107 @@ def label_row(row: dict[str, str]) -> dict[str, str]:
     return labeled
 
 
+# --------------------------------------------------------------------------- #
+# Escalation replies
+# --------------------------------------------------------------------------- #
+
+# A suggested customer-facing reply per topic. The support lead can tweak and
+# send these. `{name}` is filled with the customer's first name.
+REPLY_TEMPLATES = {
+    "billing": (
+        "Hi {name}, thanks for flagging this billing issue and I'm sorry for "
+        "the trouble. I've escalated it to our billing team to investigate the "
+        "charge and process any correction right away. You'll hear back from us "
+        "today with confirmation."
+    ),
+    "authentication": (
+        "Hi {name}, I'm sorry you're locked out. Our team is looking into the "
+        "session error now as a priority. In the meantime, please try a full "
+        "sign-out and clearing your browser cache, and we'll follow up the "
+        "moment we have a fix."
+    ),
+    "data loss": (
+        "Hi {name}, I understand how alarming missing work is, and I'm sorry. "
+        "I've raised this with our engineering team to check our backups and "
+        "recovery options for your account immediately. We'll update you as soon "
+        "as we know what can be restored."
+    ),
+    "privacy/security": (
+        "Hi {name}, thank you for reporting this — we take privacy and data "
+        "protection extremely seriously. I've escalated this to our security "
+        "team for urgent investigation and we will follow up with you directly "
+        "on the outcome and any action taken."
+    ),
+    "outage/reliability": (
+        "Hi {name}, I'm sorry for the repeated disruption — that's not the "
+        "reliability you should expect. I've escalated this to our engineering "
+        "team and flagged your account for a follow-up so we can explain what "
+        "happened and what we're doing to prevent it."
+    ),
+    "crash/bug": (
+        "Hi {name}, sorry for the crashes and lost changes — that's clearly "
+        "blocking your work. I've logged a high-priority bug with reproduction "
+        "details for our engineering team and we'll keep you posted on the fix."
+    ),
+    "data accuracy": (
+        "Hi {name}, thanks for raising this — accurate reporting is critical and "
+        "I understand you need to trust these figures. I've asked our team to "
+        "reconcile the report against the live dashboard and we'll get back to "
+        "you with an explanation as a priority."
+    ),
+}
+
+DEFAULT_REPLY = (
+    "Hi {name}, thank you for reaching out and I'm sorry for the trouble. I've "
+    "escalated this to the right team for urgent attention and we'll follow up "
+    "with you as soon as possible."
+)
+
+
+def draft_reply(row: dict[str, str]) -> str:
+    """Return a suggested customer reply for an escalation row."""
+    first_name = (row.get("name") or "there").split()[0]
+    template = REPLY_TEMPLATES.get(row.get("topic", ""), DEFAULT_REPLY)
+    return template.format(name=first_name)
+
+
+def build_escalation_email(escalations: list[dict[str, str]]) -> str:
+    """Compose the body of the escalation email to the support lead."""
+    lines = [
+        f"Hi team,",
+        "",
+        f"{len(escalations)} new high/critical feedback item(s) need attention. "
+        "Suggested replies are drafted below for review before sending.",
+        "",
+    ]
+    for row in escalations:
+        lines.append("-" * 70)
+        lines.append(
+            f"#{row['id']} | {row['severity'].upper()} | {row['topic']} | "
+            f"{row['name']} <{row['email']}> | {row['channel']} | {row['date']}"
+        )
+        lines.append("")
+        lines.append(f"  Customer said: {row['message']}")
+        lines.append("")
+        lines.append(f"  Suggested reply: {draft_reply(row)}")
+        lines.append("")
+    lines.append("-" * 70)
+    lines.append("")
+    lines.append("Logged the remaining lower-severity items to the triage file.")
+    return "\n".join(lines)
+
+
+def build_triage_log(triage: list[dict[str, str]]) -> str:
+    """Compose the plain-text triage log for non-escalation rows."""
+    lines = [f"Triage log - {len(triage)} lower-severity item(s)", ""]
+    for row in triage:
+        lines.append(
+            f"#{row['id']:>2} | {row['severity']:<6} | {row['sentiment']:<8} | "
+            f"{row['topic']:<16} | {row['name']}: {row['message']}"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def write_csv(path: Path, rows: list[dict[str, str]], fieldnames: list[str]) -> None:
     with path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=fieldnames)
@@ -198,6 +299,12 @@ def main(argv: list[str] | None = None) -> int:
     write_csv(args.output_dir / "feedback_escalate.csv", escalate, fieldnames)
     write_csv(args.output_dir / "feedback_triage.csv", triage, fieldnames)
 
+    # Escalation email body (drafted replies) and the triage log for the rest.
+    (args.output_dir / "escalation_email.txt").write_text(
+        build_escalation_email(escalate), encoding="utf-8")
+    (args.output_dir / "triage.log").write_text(
+        build_triage_log(triage), encoding="utf-8")
+
     # Summary to stdout.
     print(f"Labeled {len(labeled)} rows from {args.input}")
     print(f"  escalate (high/critical): {len(escalate)}")
@@ -209,6 +316,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {level:<9} {count}")
     print()
     print(f"Outputs written to {args.output_dir}/")
+    print(f"  escalation email body -> {args.output_dir / 'escalation_email.txt'}")
+    print(f"  triage log            -> {args.output_dir / 'triage.log'}")
     return 0
 
 
