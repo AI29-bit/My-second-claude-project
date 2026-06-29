@@ -1,0 +1,70 @@
+Hi team,
+
+9 new high/critical feedback item(s) need attention. Suggested replies are drafted below for review before sending.
+
+----------------------------------------------------------------------
+#1 | CRITICAL | billing | Andre Wijaya <andre.wijaya@example.com> | email | 2026-06-22
+
+  Customer said: I was charged twice for my June subscription and the second charge put my card over its limit. Please refund the duplicate immediately, this is unacceptable.
+
+  Suggested reply: Hi Andre, thanks for flagging this billing issue and I'm sorry for the trouble. I've escalated it to our billing team to investigate the charge and process any correction right away. You'll hear back from us today with confirmation.
+
+----------------------------------------------------------------------
+#2 | HIGH | authentication | Siti Rahmawati <siti.rahmawati@example.com> | in-app | 2026-06-22
+
+  Customer said: I cannot log in at all since this morning. It keeps saying invalid session and I have a client presentation in two hours. I need this fixed now.
+
+  Suggested reply: Hi Siti, I'm sorry you're locked out. Our team is looking into the session error now as a priority. In the meantime, please try a full sign-out and clearing your browser cache, and we'll follow up the moment we have a fix.
+
+----------------------------------------------------------------------
+#3 | CRITICAL | data loss | Bayu Pratama <bayu.pratama@example.com> | chat | 2026-06-22
+
+  Customer said: All of my saved projects from last week have disappeared. Three days of work are just gone. Is there any way to recover them? I am panicking.
+
+  Suggested reply: Hi Bayu, I understand how alarming missing work is, and I'm sorry. I've raised this with our engineering team to check our backups and recovery options for your account immediately. We'll update you as soon as we know what can be restored.
+
+----------------------------------------------------------------------
+#4 | HIGH | outage/reliability | Clara Tanuwijaya <clara.t@example.com> | email | 2026-06-22
+
+  Customer said: This is the third outage this month. If it happens again I am cancelling our team plan and moving to a competitor. We cannot run our business on this.
+
+  Suggested reply: Hi Clara, I'm sorry for the repeated disruption — that's not the reliability you should expect. I've escalated this to our engineering team and flagged your account for a follow-up so we can explain what happened and what we're doing to prevent it.
+
+----------------------------------------------------------------------
+#5 | CRITICAL | privacy/security | Daniel Hutapea <daniel.hutapea@example.com> | email | 2026-06-22
+
+  Customer said: When I opened my dashboard I could see another customer's invoices and email address. This is a serious privacy problem and you need to look into it today.
+
+  Suggested reply: Hi Daniel, thank you for reporting this — we take privacy and data protection extremely seriously. I've escalated this to our security team for urgent investigation and we will follow up with you directly on the outcome and any action taken.
+
+----------------------------------------------------------------------
+#6 | HIGH | crash/bug | Mega Lestari <mega.lestari@example.com> | in-app | 2026-06-21
+
+  Customer said: The editor crashes every time I paste a large table. It has happened more than ten times today and I keep losing my changes. This is blocking my work.
+
+  Suggested reply: Hi Mega, sorry for the crashes and lost changes — that's clearly blocking your work. I've logged a high-priority bug with reproduction details for our engineering team and we'll keep you posted on the fix.
+
+----------------------------------------------------------------------
+#19 | HIGH | billing | Arif Setiawan <arif.setiawan@example.com> | in-app | 2026-06-18
+
+  Customer said: My payment keeps failing when I try to upgrade to the annual plan, so I am stuck on monthly. I want to pay you, please help me give you money.
+
+  Suggested reply: Hi Arif, thanks for flagging this billing issue and I'm sorry for the trouble. I've escalated it to our billing team to investigate the charge and process any correction right away. You'll hear back from us today with confirmation.
+
+----------------------------------------------------------------------
+#22 | CRITICAL | privacy/security | Maya Sari <maya.sari@example.com> | email | 2026-06-17
+
+  Customer said: Under the new regulations I would like to request that you delete all of my personal data from your systems. Please confirm once this is done.
+
+  Suggested reply: Hi Maya, thank you for reporting this — we take privacy and data protection extremely seriously. I've escalated this to our security team for urgent investigation and we will follow up with you directly on the outcome and any action taken.
+
+----------------------------------------------------------------------
+#25 | HIGH | data accuracy | Bagus Santoso <bagus.santoso@example.com> | email | 2026-06-16
+
+  Customer said: The numbers in my monthly revenue report do not match what I see in the live dashboard. I need to trust these figures before I send them to my board.
+
+  Suggested reply: Hi Bagus, thanks for raising this — accurate reporting is critical and I understand you need to trust these figures. I've asked our team to reconcile the report against the live dashboard and we'll get back to you with an explanation as a priority.
+
+----------------------------------------------------------------------
+
+Logged the remaining lower-severity items to the triage file.
